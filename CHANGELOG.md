@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+**CI**
+- Run the test workflow on `pull_request` instead of `pull_request_target`. GitHub now blocks `pull_request_target` on public repositories by default, so PR runs failed at startup and the required checks never reported. PR code also no longer runs with the base repository's token (#78)
+- Pin `actions/checkout` and `actions/setup-python` to commit SHAs instead of mutable version tags (#78)
+- Move both actions to their v7 releases (`actions/checkout` v7.0.1, `actions/setup-python` v7.1.0), which run on Node.js 24 and clear the Node.js 20 deprecation warning (#79)
+
 ## v1.8.1 — 2026-11-22
 
 - Fix 1-hour cache writes being left out of most cost figures: the dashboard's Est. Cost card, Cost by Model table, session, project and branch costs, the Pareto card and the plan card, and `cli.py today` / `week` / `stats`. Claude Code writes mostly to the 1-hour cache, so these figures were understated by roughly 45%. The session detail view and `cli.py timeline` already counted them.
