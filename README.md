@@ -29,6 +29,7 @@ Claude Code writes detailed usage logs locally — token counts, models, session
 > - **Period delta badges** — each stat card shows +N%/−N% vs the prior equivalent window
 > - **Pareto cost card** — shows what share of total spend your top 5 sessions account for
 > - **Search** — filter the sessions table by project, branch, or model as you type
+> - **Scheduled runs hidden by default** — sessions started by scheduled tasks (e.g. the plan-usage sampler) are kept out of the sessions table; a "Scheduled runs" toggle shows them. They always count in the totals
 > - **In-dashboard rescan** — refresh data without restarting the server
 > - **Filter state persistence** — selected date range and model filters survive page reloads
 > - **Non-billable model callout** — the Est. Cost card names any models excluded from calculations
