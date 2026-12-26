@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+    groups:
+      python-routine:
+        applies-to: version-updates
+        update-types: ["patch", "minor"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
