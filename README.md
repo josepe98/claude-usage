@@ -31,6 +31,8 @@ Claude Code writes detailed usage logs locally — token counts, models, session
 > - **Search** — filter the sessions table by project, branch, or model as you type
 > - **Scheduled runs hidden by default** — sessions started by scheduled tasks (e.g. the plan-usage sampler) are kept out of the sessions table; a "Scheduled runs" toggle shows them. They always count in the totals
 > - **In-dashboard rescan** — refresh data without restarting the server
+> - **Session tags** — label sessions; tags are stored in `~/.claude/tags.json`, separate from `usage.db`
+> - **Installable (PWA)** — add the dashboard to your dock or home screen as an app
 > - **Filter state persistence** — selected date range and model filters survive page reloads
 > - **Non-billable model callout** — the Est. Cost card names any models excluded from calculations
 > - **Mobile-responsive layout** — CSS grid adapts cleanly to narrow viewports
@@ -261,6 +263,19 @@ against the same limits and appears in the next reading, but not in between.
 API-key sessions have no plan limits, so nothing is recorded for them. If the
 recorder itself fails, the status line shows `⚠ usage recorder: <error>` and
 the traceback goes to `~/.claude/claude-usage/statusline-errors.log`.
+
+## Running tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The browser smoke tests (`tests/test_browser.py`) are skipped unless Playwright is installed:
+
+```bash
+pip install -r requirements-dev.txt
+playwright install chromium
+```
 
 ## Files
 
