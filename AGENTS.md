@@ -92,9 +92,11 @@ When Anthropic changes a rate, add a new entry to `PRICING_HISTORY` (newest-firs
 - `GET /` — serves the embedded SPA (`HTML_TEMPLATE`)
 - `GET /api/data` — full JSON snapshot from `get_dashboard_data()`. All history; client filters by date range and model.
 - `GET /api/health` — liveness check, returns DB path and row counts.
-- `GET /api/session` — per-session detail from `get_session_detail()`.
-- `GET /api/session-detail` — extended drill-down payload (timeline, cumulative cost, tools breakdown) used by the session modal.
-- `POST /api/rescan` — deletes the DB and runs a full rescan.
+- `GET /api/session?session_id=…` — per-session detail from `get_session_detail()` (includes a per-tool breakdown), used by the session modal.
+- `GET /api/themes` — theme list from `get_themes()`; `GET /themes` — theme gallery page.
+- `POST /api/tags` — JSON body update to tags.
+- `POST /api/reset` — wipes `usage.db`; re-run a scan afterwards to repopulate.
+- `POST /api/rescan` — incremental scan (non-destructive). `?full=1` deletes the DB first and rebuilds every row.
 - `GET /manifest.json`, `/sw.js`, `/icon.svg` — PWA assets (installable dashboard).
 
 The entire UI lives in `HTML_TEMPLATE` as a raw string. Chart.js is loaded from CDN.
